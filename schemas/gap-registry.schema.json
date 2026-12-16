@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"ReadinessGapRegistry/1","type":"object","required":["schema","gaps"],"properties":{"schema":{"const":"ReadinessGapRegistry/1"},"gaps":{"type":"array","minItems":11,"maxItems":11}}}

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"ExecutionAuthorizationReceipt/1","allOf":[{"$ref":"owner-receipt.schema.json"}],"properties":{"role":{"const":"execution_authorization"},"decision":{"const":"APPROVE"}}}

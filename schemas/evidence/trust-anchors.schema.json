@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ProductionTrustEvidence/1",
+  "type": "object",
+  "required": [
+    "schema",
+    "acceptance_report_sha256",
+    "synthetic",
+    "issued_at",
+    "expires_at",
+    "verifier_result",
+    "verifier_id",
+    "verified_at",
+    "root_fingerprints",
+    "issuer_chain_sha256",
+    "tsa_token_sha256",
+    "revocation_evidence_sha256",
+    "verifier_receipt"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ProductionTrustEvidence/1"
+    },
+    "acceptance_report_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "synthetic": {
+      "const": true
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verifier_result": {
+      "type": [
+        "string",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+      ]
+    },
+    "verifier_id": {
+      "type": [
+        "string",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+      ]
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "root_fingerprints": {
+      "type": [
+        "string",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+      ]
+    },
+    "issuer_chain_sha256": {
+      "type": "string"
+    },
+    "tsa_token_sha256": {
+      "type": "string"
+    },
+    "revocation_evidence_sha256": {
+      "type": "string"
+    },
+    "verifier_receipt": {
+      "type": [
+        "string",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

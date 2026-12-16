@@ -1,0 +1,179 @@
+{
+  "acceptance_report_sha256": "f9829f9602cb4dd7f52f0a021c81a0d8855aa5af085ff5f388fcf3c716def055",
+  "audit": {
+    "entries": 11,
+    "head": "9e3ad0be2a2bd166cbaa72b6b981d06d2ce3ea8fe0921124b3d4c04472d5016f",
+    "valid": true
+  },
+  "bundle_sha256": "96b933475c8131c2dba07f60278c5e85238419582df9b794278a995c0662c734",
+  "created_at": "2026-12-16T08:38:01.978787Z",
+  "execution_permitted": false,
+  "gap_count": 11,
+  "gaps": [
+    {
+      "closure_criteria": "AuthorityProof independently verifies ordered 3/3 Muse, David and execution-authorization receipts, all bound to current AcceptanceProof report digest and current challenges.",
+      "dependencies": [
+        "muse-checkpoint",
+        "david-approval",
+        "production-identity"
+      ],
+      "id": "authority-quorum",
+      "live_evidence": "MISSING",
+      "proposed_owner": "Authority system maintainer \u2014 UNASSIGNED",
+      "status": "OPEN",
+      "title": "AuthorityProof mandatory authority quorum"
+    },
+    {
+      "closure_criteria": "Authenticated Muse checkpoint receipt binds current report digest, challenge nonce, checkpoint ID, timestamp and policy version; independently verified against production identity/trust.",
+      "dependencies": [
+        "production-identity",
+        "trust-anchors"
+      ],
+      "id": "muse-checkpoint",
+      "live_evidence": "MISSING",
+      "proposed_owner": "Muse checkpoint seat \u2014 identity NOT VERIFIED",
+      "status": "OPEN",
+      "title": "Independent Muse checkpoint"
+    },
+    {
+      "closure_criteria": "Authenticated David approval receipt binds exact AcceptanceProof report digest, scope, current challenge, expiry and explicit approval statement.",
+      "dependencies": [
+        "production-identity",
+        "trust-anchors"
+      ],
+      "id": "david-approval",
+      "live_evidence": "MISSING",
+      "proposed_owner": "David \u2014 approval subject only; no approval presumed",
+      "status": "OPEN",
+      "title": "Independent David owner approval"
+    },
+    {
+      "closure_criteria": "Production identity provider and signer identities authenticated with verifiable certificate/key status, identity binding and revocation checks.",
+      "dependencies": [
+        "trust-anchors"
+      ],
+      "id": "production-identity",
+      "live_evidence": "MISSING",
+      "proposed_owner": "IdentityProof maintainer \u2014 UNASSIGNED",
+      "status": "OPEN",
+      "title": "Production identity authentication"
+    },
+    {
+      "closure_criteria": "Pinned production trust roots, validated issuer chains, authenticated timestamp tokens, revocation evidence and rotation/expiry controls.",
+      "dependencies": [],
+      "id": "trust-anchors",
+      "live_evidence": "MISSING",
+      "proposed_owner": "TrustAnchorProof maintainer \u2014 UNASSIGNED",
+      "status": "OPEN",
+      "title": "Production trust anchors and authenticated time"
+    },
+    {
+      "closure_criteria": "Production witness registry and independent quorum checkpoint signatures agree on tree ID, size, root, sequence and prior root.",
+      "dependencies": [
+        "production-identity",
+        "trust-anchors"
+      ],
+      "id": "independent-witnesses",
+      "live_evidence": "MISSING",
+      "proposed_owner": "WitnessProof maintainer \u2014 UNASSIGNED",
+      "status": "OPEN",
+      "title": "Independent witness quorum"
+    },
+    {
+      "closure_criteria": "Authenticated provenance attestation binds source revision, builder identity, toolchain, build inputs and artifact digest; verifies under production trust.",
+      "dependencies": [
+        "production-identity",
+        "trust-anchors"
+      ],
+      "id": "authenticated-attestation",
+      "live_evidence": "MISSING",
+      "proposed_owner": "Build/Attestation maintainer \u2014 UNASSIGNED",
+      "status": "OPEN",
+      "title": "Authenticated build attestation"
+    },
+    {
+      "closure_criteria": "Production transparency log provides signed tree head, inclusion and consistency proof, freshness and independent witness confirmation.",
+      "dependencies": [
+        "trust-anchors",
+        "independent-witnesses"
+      ],
+      "id": "transparency-checkpoint",
+      "live_evidence": "MISSING",
+      "proposed_owner": "TransparencyProof maintainer \u2014 UNASSIGNED",
+      "status": "OPEN",
+      "title": "Production transparency checkpoint"
+    },
+    {
+      "closure_criteria": "Exact release artifact digest bound to approved production signing certificate, valid chain, key usage, validity and revocation state.",
+      "dependencies": [
+        "production-identity",
+        "trust-anchors",
+        "authenticated-attestation"
+      ],
+      "id": "signer-binding",
+      "live_evidence": "MISSING",
+      "proposed_owner": "Sign/ArtifactBinding maintainer \u2014 UNASSIGNED",
+      "status": "OPEN",
+      "title": "Artifact-to-release-signer binding"
+    },
+    {
+      "closure_criteria": "Pinned dependency inventory/SBOM, current advisory data, license/provenance policy and signed policy decision; no unresolved prohibited dependency.",
+      "dependencies": [
+        "authenticated-attestation",
+        "production-identity"
+      ],
+      "id": "dependency-policy",
+      "live_evidence": "MISSING",
+      "proposed_owner": "DependencyProof/PolicyProof maintainer \u2014 UNASSIGNED",
+      "status": "OPEN",
+      "title": "Production dependency policy"
+    },
+    {
+      "closure_criteria": "A separately issued, scoped, expiring, one-use production authorization explicitly permits the named operation; acceptance/readiness tools never execute it.",
+      "dependencies": [
+        "authority-quorum",
+        "muse-checkpoint",
+        "david-approval",
+        "production-identity",
+        "trust-anchors",
+        "independent-witnesses",
+        "authenticated-attestation",
+        "transparency-checkpoint",
+        "signer-binding",
+        "dependency-policy"
+      ],
+      "id": "execution-authorization",
+      "live_evidence": "MISSING",
+      "proposed_owner": "ExecutionProof authority \u2014 UNASSIGNED",
+      "status": "OPEN",
+      "title": "Explicit execution authorization"
+    }
+  ],
+  "owner_authority": {
+    "authority_quorum": "0/3",
+    "david_approval": "MISSING",
+    "muse_checkpoint": "MISSING",
+    "production_authenticated": false
+  },
+  "read_only": true,
+  "readiness": {
+    "closed": 0,
+    "level": "L0_BLOCKED",
+    "out_of": 11,
+    "required_next": "L1_FOUNDATION requires trust-anchors + production-identity",
+    "score": 0
+  },
+  "readiness_verdict": "BLOCKED",
+  "release_authorized": false,
+  "release_executed": false,
+  "remaining_limitations": [
+    "No production trust roots, identity keys, authenticated time or external verification service are configured.",
+    "Local synthetic HMAC fixture material is public test data, not a real key or owner signature.",
+    "The live intake folder is empty; no Muse checkpoint, David approval or execution authorization is asserted.",
+    "This readiness verifier does not issue execution capability or release authorization."
+  ],
+  "report_sha256": "edb67fbcd2e7dbb0d9e140db77c3e49d8b00386fc0438dcf2ef8878171b30ad4",
+  "schema": "ReadinessBundle/1",
+  "synthetic_fixtures_used": false,
+  "version": 1
+}

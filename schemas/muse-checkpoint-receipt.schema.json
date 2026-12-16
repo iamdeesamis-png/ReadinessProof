@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"MuseCheckpointReceipt/1","allOf":[{"$ref":"owner-receipt.schema.json"}],"properties":{"role":{"const":"muse_checkpoint"},"decision":{"const":"APPROVE"}}}

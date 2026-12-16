@@ -1,0 +1,73 @@
+{
+  "all_synthetic": true,
+  "events": [
+    {
+      "gap": "trust-anchors",
+      "status": "CLOSED",
+      "synthetic": true
+    },
+    {
+      "gap": "production-identity",
+      "status": "CLOSED",
+      "synthetic": true
+    },
+    {
+      "gap": "muse-checkpoint",
+      "status": "CLOSED",
+      "synthetic": true
+    },
+    {
+      "gap": "david-approval",
+      "status": "CLOSED",
+      "synthetic": true
+    },
+    {
+      "gap": "authority-quorum",
+      "status": "CLOSED",
+      "synthetic": true
+    },
+    {
+      "gap": "independent-witnesses",
+      "status": "CLOSED",
+      "synthetic": true
+    },
+    {
+      "gap": "authenticated-attestation",
+      "status": "CLOSED",
+      "synthetic": true
+    },
+    {
+      "gap": "transparency-checkpoint",
+      "status": "CLOSED",
+      "synthetic": true
+    },
+    {
+      "gap": "signer-binding",
+      "status": "CLOSED",
+      "synthetic": true
+    },
+    {
+      "gap": "dependency-policy",
+      "status": "CLOSED",
+      "synthetic": true
+    },
+    {
+      "gap": "execution-authorization",
+      "status": "CLOSED",
+      "synthetic": true
+    }
+  ],
+  "execution_permitted": false,
+  "production_authenticated": false,
+  "readiness": {
+    "closed": 11,
+    "level": "L4_READY_DECISION_ONLY",
+    "out_of": 11,
+    "required_next": "Separate human-controlled release authorization; readiness never executes",
+    "score": 11
+  },
+  "release_authorized": false,
+  "release_executed": false,
+  "schema": "SyntheticReadinessSimulation/1",
+  "verdict": "READY_DECISION_ONLY"
+}

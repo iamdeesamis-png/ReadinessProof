@@ -1,0 +1,258 @@
+{
+  "schema": "ReadinessGapRegistry/1",
+  "dependency_order": [
+    "trust-anchors",
+    "production-identity",
+    "muse-checkpoint",
+    "david-approval",
+    "authority-quorum",
+    "independent-witnesses",
+    "authenticated-attestation",
+    "transparency-checkpoint",
+    "signer-binding",
+    "dependency-policy",
+    "execution-authorization"
+  ],
+  "gaps": [
+    {
+      "id": "authority-quorum",
+      "title": "AuthorityProof mandatory authority quorum",
+      "proposed_owner": "Authority system maintainer \u2014 UNASSIGNED",
+      "owner_approval": "Three distinct mandatory roles; no role conflation",
+      "criteria": "AuthorityProof independently verifies ordered 3/3 Muse, David and execution-authorization receipts, all bound to current AcceptanceProof report digest and current challenges.",
+      "evidence_schema": "AuthorityQuorumEvidence/1",
+      "dependencies": [
+        "muse-checkpoint",
+        "david-approval",
+        "production-identity"
+      ],
+      "required": [
+        "muse_receipt_sha256",
+        "david_receipt_sha256",
+        "execution_authorization_receipt_sha256",
+        "authority_chain_sha256",
+        "acceptance_report_sha256"
+      ]
+    },
+    {
+      "id": "muse-checkpoint",
+      "title": "Independent Muse checkpoint",
+      "proposed_owner": "Muse checkpoint seat \u2014 identity NOT VERIFIED",
+      "owner_approval": "Muse must answer an issued fresh challenge independently; no synthetic substitute.",
+      "criteria": "Authenticated Muse checkpoint receipt binds current report digest, challenge nonce, checkpoint ID, timestamp and policy version; independently verified against production identity/trust.",
+      "evidence_schema": "MuseCheckpointEvidence/1",
+      "dependencies": [
+        "production-identity",
+        "trust-anchors"
+      ],
+      "required": [
+        "checkpoint_id",
+        "principal_id",
+        "challenge_sha256",
+        "nonce",
+        "acceptance_report_sha256",
+        "issued_at",
+        "expires_at",
+        "signature"
+      ]
+    },
+    {
+      "id": "david-approval",
+      "title": "Independent David owner approval",
+      "proposed_owner": "David \u2014 approval subject only; no approval presumed",
+      "owner_approval": "David must personally approve exact digest and scope through an independently authenticated channel.",
+      "criteria": "Authenticated David approval receipt binds exact AcceptanceProof report digest, scope, current challenge, expiry and explicit approval statement.",
+      "evidence_schema": "DavidApprovalEvidence/1",
+      "dependencies": [
+        "production-identity",
+        "trust-anchors"
+      ],
+      "required": [
+        "approval_id",
+        "principal_id",
+        "challenge_sha256",
+        "nonce",
+        "acceptance_report_sha256",
+        "scope",
+        "decision",
+        "issued_at",
+        "expires_at",
+        "signature"
+      ]
+    },
+    {
+      "id": "production-identity",
+      "title": "Production identity authentication",
+      "proposed_owner": "IdentityProof maintainer \u2014 UNASSIGNED",
+      "owner_approval": "Independent identity authority and verifier; no self-enrollment.",
+      "criteria": "Production identity provider and signer identities authenticated with verifiable certificate/key status, identity binding and revocation checks.",
+      "evidence_schema": "ProductionIdentityEvidence/1",
+      "dependencies": [
+        "trust-anchors"
+      ],
+      "required": [
+        "identity_registry_sha256",
+        "principal_bindings",
+        "issuer_chain_sha256",
+        "revocation_status",
+        "verified_at",
+        "verifier_receipt"
+      ]
+    },
+    {
+      "id": "trust-anchors",
+      "title": "Production trust anchors and authenticated time",
+      "proposed_owner": "TrustAnchorProof maintainer \u2014 UNASSIGNED",
+      "owner_approval": "Independent root governance and verifier; test HMAC prohibited.",
+      "criteria": "Pinned production trust roots, validated issuer chains, authenticated timestamp tokens, revocation evidence and rotation/expiry controls.",
+      "evidence_schema": "ProductionTrustEvidence/1",
+      "dependencies": [],
+      "required": [
+        "root_fingerprints",
+        "issuer_chain_sha256",
+        "tsa_token_sha256",
+        "revocation_evidence_sha256",
+        "verified_at",
+        "verifier_receipt"
+      ]
+    },
+    {
+      "id": "independent-witnesses",
+      "title": "Independent witness quorum",
+      "proposed_owner": "WitnessProof maintainer \u2014 UNASSIGNED",
+      "owner_approval": "Independent witness operators; no producer self-witnessing or shared operator identity.",
+      "criteria": "Production witness registry and independent quorum checkpoint signatures agree on tree ID, size, root, sequence and prior root.",
+      "evidence_schema": "ProductionWitnessEvidence/1",
+      "dependencies": [
+        "production-identity",
+        "trust-anchors"
+      ],
+      "required": [
+        "witness_registry_sha256",
+        "checkpoint_sha256",
+        "distinct_operator_count",
+        "quorum_policy",
+        "verified_at",
+        "verifier_receipt"
+      ]
+    },
+    {
+      "id": "authenticated-attestation",
+      "title": "Authenticated build attestation",
+      "proposed_owner": "Build/Attestation maintainer \u2014 UNASSIGNED",
+      "owner_approval": "Independent builder identity and attestation verifier.",
+      "criteria": "Authenticated provenance attestation binds source revision, builder identity, toolchain, build inputs and artifact digest; verifies under production trust.",
+      "evidence_schema": "AuthenticatedAttestationEvidence/1",
+      "dependencies": [
+        "production-identity",
+        "trust-anchors"
+      ],
+      "required": [
+        "artifact_sha256",
+        "source_revision",
+        "builder_identity",
+        "toolchain_digest",
+        "attestation_sha256",
+        "verified_at",
+        "verifier_receipt"
+      ]
+    },
+    {
+      "id": "transparency-checkpoint",
+      "title": "Production transparency checkpoint",
+      "proposed_owner": "TransparencyProof maintainer \u2014 UNASSIGNED",
+      "owner_approval": "Independent log operator and witness verification.",
+      "criteria": "Production transparency log provides signed tree head, inclusion and consistency proof, freshness and independent witness confirmation.",
+      "evidence_schema": "TransparencyCheckpointEvidence/1",
+      "dependencies": [
+        "trust-anchors",
+        "independent-witnesses"
+      ],
+      "required": [
+        "log_id",
+        "tree_size",
+        "tree_root",
+        "signed_tree_head_sha256",
+        "inclusion_proof_sha256",
+        "consistency_proof_sha256",
+        "verified_at",
+        "verifier_receipt"
+      ]
+    },
+    {
+      "id": "signer-binding",
+      "title": "Artifact-to-release-signer binding",
+      "proposed_owner": "Sign/ArtifactBinding maintainer \u2014 UNASSIGNED",
+      "owner_approval": "Independent signer-certificate verifier.",
+      "criteria": "Exact release artifact digest bound to approved production signing certificate, valid chain, key usage, validity and revocation state.",
+      "evidence_schema": "SignerBindingEvidence/1",
+      "dependencies": [
+        "production-identity",
+        "trust-anchors",
+        "authenticated-attestation"
+      ],
+      "required": [
+        "artifact_sha256",
+        "certificate_fingerprint",
+        "issuer_chain_sha256",
+        "key_usage",
+        "revocation_status",
+        "verified_at",
+        "verifier_receipt"
+      ]
+    },
+    {
+      "id": "dependency-policy",
+      "title": "Production dependency policy",
+      "proposed_owner": "DependencyProof/PolicyProof maintainer \u2014 UNASSIGNED",
+      "owner_approval": "Independent policy owner and evidence verifier.",
+      "criteria": "Pinned dependency inventory/SBOM, current advisory data, license/provenance policy and signed policy decision; no unresolved prohibited dependency.",
+      "evidence_schema": "DependencyPolicyEvidence/1",
+      "dependencies": [
+        "authenticated-attestation",
+        "production-identity"
+      ],
+      "required": [
+        "sbom_sha256",
+        "advisory_snapshot_sha256",
+        "policy_version",
+        "decision",
+        "exceptions",
+        "verified_at",
+        "verifier_receipt"
+      ]
+    },
+    {
+      "id": "execution-authorization",
+      "title": "Explicit execution authorization",
+      "proposed_owner": "ExecutionProof authority \u2014 UNASSIGNED",
+      "owner_approval": "Distinct third mandatory authority role; separate from Muse and David.",
+      "criteria": "A separately issued, scoped, expiring, one-use production authorization explicitly permits the named operation; acceptance/readiness tools never execute it.",
+      "evidence_schema": "ExecutionAuthorizationEvidence/1",
+      "dependencies": [
+        "authority-quorum",
+        "muse-checkpoint",
+        "david-approval",
+        "production-identity",
+        "trust-anchors",
+        "independent-witnesses",
+        "authenticated-attestation",
+        "transparency-checkpoint",
+        "signer-binding",
+        "dependency-policy"
+      ],
+      "required": [
+        "authorization_id",
+        "operation_scope",
+        "acceptance_report_sha256",
+        "challenge_sha256",
+        "nonce",
+        "issued_at",
+        "expires_at",
+        "single_use",
+        "signature",
+        "verifier_receipt"
+      ]
+    }
+  ]
+}

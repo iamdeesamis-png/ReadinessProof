@@ -1,0 +1,12 @@
+{
+  "acceptance_report_sha256": "f9829f9602cb4dd7f52f0a021c81a0d8855aa5af085ff5f388fcf3c716def055",
+  "challenge_authenticator": "LOCAL_SYNTHETIC_ONLY_NOT_PRODUCTION_SIGNED",
+  "challenge_id": "SYNTH-CH-129cbb5e9e8046b5a791e867c2eb8641",
+  "challenge_sha256": "edc8a852ec51fd6294d2de601dbbbd95044eb1f6e0b9c31db5cca66ded45ae4e",
+  "expires_at": "2026-12-16T08:45:04.009156Z",
+  "issued_at": "2026-12-16T08:35:04.009106Z",
+  "nonce": "83d7f85801544bda873cf06719284064a914c68fdec0402bb56994d40c774b93",
+  "role": "muse_checkpoint",
+  "schema": "ReadinessChallenge/1",
+  "synthetic": true
+}

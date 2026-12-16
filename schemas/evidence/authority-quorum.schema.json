@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "AuthorityQuorumEvidence/1",
+  "type": "object",
+  "required": [
+    "schema",
+    "acceptance_report_sha256",
+    "synthetic",
+    "issued_at",
+    "expires_at",
+    "verifier_result",
+    "verifier_id",
+    "verified_at",
+    "muse_receipt_sha256",
+    "david_receipt_sha256",
+    "execution_authorization_receipt_sha256",
+    "authority_chain_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": "AuthorityQuorumEvidence/1"
+    },
+    "acceptance_report_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "synthetic": {
+      "const": true
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verifier_result": {
+      "type": [
+        "string",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+      ]
+    },
+    "verifier_id": {
+      "type": [
+        "string",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+      ]
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "muse_receipt_sha256": {
+      "type": "string"
+    },
+    "david_receipt_sha256": {
+      "type": "string"
+    },
+    "execution_authorization_receipt_sha256": {
+      "type": "string"
+    },
+    "authority_chain_sha256": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "MuseCheckpointEvidence/1",
+  "type": "object",
+  "required": [
+    "schema",
+    "acceptance_report_sha256",
+    "synthetic",
+    "issued_at",
+    "expires_at",
+    "verifier_result",
+    "verifier_id",
+    "verified_at",
+    "checkpoint_id",
+    "principal_id",
+    "challenge_sha256",
+    "nonce",
+    "signature"
+  ],
+  "properties": {
+    "schema": {
+      "const": "MuseCheckpointEvidence/1"
+    },
+    "acceptance_report_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "synthetic": {
+      "const": true
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verifier_result": {
+      "type": [
+        "string",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+      ]
+    },
+    "verifier_id": {
+      "type": [
+        "string",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+      ]
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "checkpoint_id": {
+      "type": [
+        "string",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+      ]
+    },
+    "principal_id": {
+      "type": [
+        "string",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+      ]
+    },
+    "challenge_sha256": {
+      "type": "string"
+    },
+    "nonce": {
+      "type": [
+        "string",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+      ]
+    },
+    "signature": {
+      "type": [
+        "string",
+        "integer",
+        "boolean",
+        "array",
+        "object"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
